@@ -53,6 +53,12 @@ export function CarrosselTelas({ className }: { className?: string }) {
     [passo, total, liberarNavegacao],
   );
 
+  // depois da última tela, volta para a primeira
+  const avancar = useCallback(() => {
+    const proximo = (ativo + 1) % total;
+    irPara(proximo, proximo === 0);
+  }, [ativo, total, irPara]);
+
   useEffect(() => {
     const el = pista.current;
     if (!el) return;
@@ -114,13 +120,11 @@ export function CarrosselTelas({ className }: { className?: string }) {
 
     const timer = window.setInterval(() => {
       if (document.hidden || parado.current || !visivel.current) return;
-
-      const proximo = (ativo + 1) % total;
-      irPara(proximo, proximo === 0);
+      avancar();
     }, 4600);
 
     return () => window.clearInterval(timer);
-  }, [ativo, total, irPara]);
+  }, [avancar]);
 
   return (
     <div
@@ -167,8 +171,7 @@ export function CarrosselTelas({ className }: { className?: string }) {
         <button
           type="button"
           className={`${estilos.seta} ${estilos.setaDireita}`}
-          onClick={() => irPara(ativo + 1)}
-          disabled={ativo >= total - 1}
+          onClick={avancar}
           aria-label="Próxima tela"
         >
           <ChevronRight size={22} strokeWidth={2} />

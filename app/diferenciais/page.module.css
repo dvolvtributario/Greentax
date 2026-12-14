@@ -205,11 +205,13 @@
 
 .appPrincipal {
   flex: none;
-  height: var(--altura-app);
+  /* mesma moldura de celular das telas do carrossel */
+  box-sizing: content-box;
+  height: calc(var(--altura-app) - 14px);
   aspect-ratio: 738 / 1600;
-  border-radius: 24px;
+  border-radius: 32px;
   overflow: hidden;
-  border: 1px solid var(--filete);
+  border: 7px solid var(--tinta-900);
   background: var(--papel-2);
   box-shadow: 0 24px 60px rgba(20, 24, 26, 0.12);
 }

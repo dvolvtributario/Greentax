@@ -22,11 +22,13 @@
 .tela {
   flex: none;
   margin: 0;
-  height: var(--altura-app, 420px);
+  /* moldura de celular: a borda fica fora da proporção, para não cortar a tela */
+  box-sizing: content-box;
+  height: calc(var(--altura-app, 420px) - 14px);
   aspect-ratio: 738 / 1600;
-  border-radius: 24px;
+  border-radius: 32px;
   overflow: hidden;
-  border: 1px solid var(--filete);
+  border: 7px solid var(--tinta-900);
   background: var(--papel);
   scroll-snap-align: start;
 }
