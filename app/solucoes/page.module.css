@@ -125,7 +125,7 @@
   justify-content: center;
 }
 
-/* --- serviços: faixas numeradas (referência: bandas 01/02 + caixa com contorno verde) --- */
+/* --- serviços: painéis com foto; no mouse, o painel cresce e mostra os destaques --- */
 
 .cabecalhoCentral {
   margin-inline: auto;
@@ -133,114 +133,121 @@
 }
 
 .servicos {
-  margin-top: clamp(2.75rem, 1.5rem + 2.5vw, 4rem);
-  display: grid;
-  gap: clamp(3.5rem, 2rem + 4vw, 6rem);
+  margin-top: clamp(2.25rem, 1.5rem + 2vw, 3rem);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
 .servico {
-  display: grid;
-  gap: clamp(1.75rem, 1rem + 2vw, 2.75rem);
-}
-
-.faixa {
+  position: relative;
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: clamp(8px, 1vw, 14px);
+  align-items: flex-end;
+  min-height: 500px;
+  overflow: hidden;
+  background: var(--verde-900);
+  color: #fff;
 }
 
-.faixaNumero {
-  flex: none;
-  font-family: var(--font-titulo), "Montserrat", sans-serif;
-  font-weight: 700;
-  font-size: clamp(3.5rem, 2rem + 6.5vw, 7.5rem);
-  line-height: 0.86;
-  letter-spacing: -0.03em;
-  color: var(--filete-forte);
+.servico::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(11, 63, 33, 0.97) 20%,
+    rgba(11, 63, 33, 0.86) 72%,
+    rgba(11, 63, 33, 0.35) 100%
+  );
 }
 
-.faixaTitulo {
+.servicoImagem {
+  object-fit: cover;
+  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.servicoConteudo {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: clamp(24px, 3vw, 40px);
+}
+
+.servicoChamada {
+  font-size: var(--fs-pequeno);
+  color: var(--verde-100);
+}
+
+.servicoTitulo {
+  margin: 8px 0 24px;
+  color: #fff;
+  font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.1rem);
+  line-height: 1.15;
+}
+
+.servicoDestaques {
   display: grid;
-  gap: 8px;
-  justify-items: center;
-  min-width: 0;
+  grid-template-rows: 1fr;
 }
 
-.faixaTituloTexto {
-  color: var(--verde-700);
-  font-size: clamp(1.25rem, 1.05rem + 1vw, 1.75rem);
-  font-weight: 700;
-  line-height: 1.2;
+.servicoDestaques ul {
+  min-height: 0;
+  overflow: hidden;
 }
 
-.faixaCategoria {
-  font-size: var(--fs-mini);
-  font-weight: 700;
-  letter-spacing: var(--ls-rotulo);
-  text-transform: uppercase;
-  color: var(--tinta-500);
-}
-
-.servicoCorpo {
-  display: grid;
-  gap: clamp(24px, 3vw, 48px);
-  align-items: start;
-}
-
-@media (min-width: 900px) {
-  .servicoCorpo {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  }
-}
-
-.servicoCaixa {
-  padding: clamp(4px, 1vw, 8px) 0;
-}
-
-.servicoTexto {
-  color: var(--tinta-800);
-  font-size: var(--fs-corpo-g);
-  line-height: 1.6;
-}
-
-.servicoLado {
-  display: grid;
-  gap: 26px;
-}
-
-@media (min-width: 900px) {
-  .servicoLado {
-    justify-items: end;
-    text-align: right;
-  }
-}
-
-.servicoLista {
-  display: grid;
-  gap: 14px;
-}
-
-.servicoLista li {
-  display: flex;
-  gap: 12px;
-  font-size: var(--fs-corpo);
-  color: var(--tinta-800);
-  font-weight: 500;
+.servicoDestaques li {
+  padding-block: 9px;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  font-size: 1rem;
   line-height: 1.5;
 }
 
-.servicoLista svg {
-  width: 16px;
-  height: 16px;
-  flex: none;
-  margin-top: 5px;
-  color: var(--verde-600);
+.servicoDestaques li:last-child {
+  margin-bottom: 24px;
 }
 
-.servicoAcoes {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
+@media (min-width: 900px) {
+  .servicos {
+    flex-direction: row;
+  }
+
+  .servico {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 560px;
+    transition: flex-grow 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+/* Só esconde os destaques onde há mouse; em telas de toque eles ficam sempre visíveis. */
+@media (min-width: 900px) and (hover: hover) {
+  .servico::after {
+    background: linear-gradient(
+      to top,
+      rgba(11, 63, 33, 0.97) 12%,
+      rgba(11, 63, 33, 0.82) 52%,
+      rgba(11, 63, 33, 0.12) 90%
+    );
+  }
+
+  .servicoDestaques {
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 500ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 350ms linear;
+  }
+
+  .servico:is(:hover, :focus-within) {
+    flex-grow: 1.45;
+  }
+
+  .servico:is(:hover, :focus-within) .servicoDestaques {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  .servico:hover .servicoImagem {
+    transform: scale(1.04);
+  }
 }

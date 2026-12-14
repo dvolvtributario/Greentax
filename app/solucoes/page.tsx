@@ -1,9 +1,10 @@
+import Image from "next/image";
 import { CabecalhoSecao, Section } from "@/components/ui/Section";
 import { Revelar } from "@/components/ui/Revelar";
 import { Container } from "@/components/ui/Container";
 import { Botao } from "@/components/ui/Button";
 import { FAQ } from "@/components/sections/FAQ";
-import { Ponto, Whatsapp } from "@/components/ui/Icons";
+import { Whatsapp } from "@/components/ui/Icons";
 import { whatsappLink } from "@/lib/site";
 import { metadadosPagina } from "@/lib/seo";
 import p from "@/app/paginas.module.css";
@@ -18,34 +19,28 @@ export const metadata = metadadosPagina({
 
 const servicos = [
   {
-    tag: "A rotina da empresa",
+    chamada: "Para quem quer a rotina em ordem",
     titulo: "Contábil, Fiscal e Trabalhista",
-    texto:
-      "A rotina mensal em ordem: escrituração, tributos no prazo, folha de pagamento e obrigações acessórias, sem multa, sem atraso e sem pagar imposto a mais.",
+    imagem: "/marca/contabil-fiscal-trabalhista.jpg",
     destaques: [
       "Escrituração e demonstrações dentro da lei",
       "Apuração de tributos pela operação real",
       "Folha, eSocial e EFD-Reinf processados no prazo",
     ],
     href: "/solucoes/contabil-fiscal-trabalhista",
-    ctaPrincipal: "Conhecer a rotina",
-    ctaMensagem:
-      "Olá! Quero entender como funciona a contabilidade recorrente da Greentax.",
+    cta: "Conhecer a rotina",
   },
   {
-    tag: "Sob demanda",
+    chamada: "Para quem tem uma questão a resolver",
     titulo: "Consultoria Estratégica",
-    texto:
-      "Para as situações que pedem um olhar dedicado: planejamento tributário, recuperação de créditos, transação de débitos e defesa em fiscalizações.",
+    imagem: "/marca/consultoria-estrategica.jpg",
     destaques: [
       "Planejamento tributário para pagar menos, dentro da lei",
       "Levantamento e recuperação de créditos",
       "Transação, parcelamento e defesa em fiscalizações",
     ],
     href: "/solucoes/consultoria-estrategica",
-    ctaPrincipal: "Conhecer a consultoria",
-    ctaMensagem:
-      "Olá! Tenho uma situação tributária e quero entender como a consultoria da Greentax pode ajudar.",
+    cta: "Conhecer a consultoria",
   },
 ];
 
@@ -99,48 +94,32 @@ export default function Solucoes() {
         <Section className={estilos.deslizaEsquerda}>
           <CabecalhoSecao
             rotulo="Nossos serviços"
+            titulo="Do que a sua empresa precisa agora?"
             className={estilos.cabecalhoCentral}
           />
           <div className={estilos.servicos}>
-            {servicos.map((servico, indice) => (
+            {servicos.map((servico) => (
               <article key={servico.titulo} className={estilos.servico}>
-                <header className={estilos.faixa}>
-                  <span className={estilos.faixaNumero} aria-hidden="true">
-                    {String(indice + 1).padStart(2, "0")}
-                  </span>
-                  <div className={estilos.faixaTitulo}>
-                    <h3 className={estilos.faixaTituloTexto}>{servico.titulo}</h3>
-                    <span className={estilos.faixaCategoria}>{servico.tag}</span>
-                  </div>
-                </header>
-                <div className={estilos.servicoCorpo}>
-                  <div className={estilos.servicoCaixa}>
-                    <p className={estilos.servicoTexto}>{servico.texto}</p>
-                  </div>
-                  <div className={estilos.servicoLado}>
-                    <ul className={estilos.servicoLista}>
+                <Image
+                  src={servico.imagem}
+                  alt=""
+                  fill
+                  sizes="(min-width: 900px) 720px, 100vw"
+                  className={estilos.servicoImagem}
+                />
+                <div className={estilos.servicoConteudo}>
+                  <p className={estilos.servicoChamada}>{servico.chamada}</p>
+                  <h3 className={estilos.servicoTitulo}>{servico.titulo}</h3>
+                  <div className={estilos.servicoDestaques}>
+                    <ul>
                       {servico.destaques.map((item) => (
-                        <li key={item}>
-                          <Ponto />
-                          <span>{item}</span>
-                        </li>
+                        <li key={item}>{item}</li>
                       ))}
                     </ul>
-                    <div className={estilos.servicoAcoes}>
-                      <Botao href={servico.href} porte="md">
-                        {servico.ctaPrincipal}
-                      </Botao>
-                      <Botao
-                        href={whatsappLink(servico.ctaMensagem)}
-                        externo
-                        variante="contorno"
-                        porte="md"
-                      >
-                        <Whatsapp className={p.iconeBotao} />
-                        Conversar no WhatsApp
-                      </Botao>
-                    </div>
                   </div>
+                  <Botao href={servico.href} variante="claro">
+                    {servico.cta}
+                  </Botao>
                 </div>
               </article>
             ))}

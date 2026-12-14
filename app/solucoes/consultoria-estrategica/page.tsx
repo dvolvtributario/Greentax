@@ -3,10 +3,9 @@ import { PageHero } from "@/components/sections/PageHero";
 import { CabecalhoSecao, Section } from "@/components/ui/Section";
 import { Revelar } from "@/components/ui/Revelar";
 import { Botao } from "@/components/ui/Button";
-import { Abas } from "@/components/sections/Abas";
 import { FAQ } from "@/components/sections/FAQ";
+import { PastasConsultoria } from "@/components/sections/PastasConsultoria";
 import { Seta, Whatsapp } from "@/components/ui/Icons";
-import { servicosConsultoria } from "@/lib/conteudo";
 import { whatsappLink } from "@/lib/site";
 import { metadadosPagina } from "@/lib/seo";
 import p from "@/app/paginas.module.css";
@@ -160,7 +159,7 @@ export default function ConsultoriaEstrategica() {
           titulo="Trabalhos que realizamos"
           lead="Serviços contratados separadamente, para quando a situação pede um trabalho específico."
         />
-        <Abas abas={servicosConsultoria} tituloCard="O que a consultoria cobre" />
+        <PastasConsultoria />
       </Section>
 
       <Revelar>

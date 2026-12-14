@@ -3,12 +3,22 @@ import {
   BookOpenCheck,
   BrainCircuit,
   BriefcaseBusiness,
+  Building2,
   Calculator,
+  CalendarClock,
+  ChartNoAxesCombined,
   Cpu,
   Factory,
+  FileCheck2,
+  FilePenLine,
+  FileX2,
+  HandCoins,
   Handshake,
+  IdCard,
   Lightbulb,
   Megaphone,
+  ReceiptText,
+  ShieldCheck,
   ShoppingCart,
   Store,
   Target,
@@ -176,27 +186,59 @@ export const servicosRecorrentes = [
   },
 ];
 
-export const servicosConsultoria = [
+export type PastaConsultoria = {
+  titulo: string;
+  itens: {
+    titulo: string;
+    detalhe?: string;
+    icone: LucideIcon;
+  }[];
+};
+
+export const servicosConsultoria: PastaConsultoria[] = [
   {
     titulo: "Societário",
     itens: [
-      "Abertura de empresa",
-      "Alteração contratual e consolidação",
-      "Distrato social e encerramento",
-      "Inscrição e alteração em órgãos de classe (CRM, CREA, OAB e outros)",
-      "Transformação de MEI para ME",
+      { titulo: "Abertura de empresa", icone: Building2 },
+      { titulo: "Alteração contratual e consolidação", icone: FilePenLine },
+      { titulo: "Distrato social e encerramento", icone: FileX2 },
+      {
+        titulo: "Inscrição e alteração em órgãos de classe",
+        detalhe: "CRM, CREA, OAB e outros",
+        icone: IdCard,
+      },
+      { titulo: "Transformação de MEI para ME", icone: TrendingUp },
     ],
   },
   {
-    titulo: "Fiscal e Tributário estratégico",
+    titulo: "Planejamento e créditos",
     itens: [
-      "Planejamento e estratégias tributárias sob medida",
-      "Levantamento e recuperação de créditos tributários",
-      "Adesão a transações tributárias federais, estaduais e municipais",
-      "Parcelamento de débitos",
-      "Elaboração de PER/DCOMP",
-      "Suporte em fiscalizações e perícias",
-      "Declaração de Imposto de Renda (pessoa física), para clientes e sócios das empresas atendidas",
+      {
+        titulo: "Planejamento e estratégias tributárias sob medida",
+        icone: ChartNoAxesCombined,
+      },
+      {
+        titulo: "Levantamento e recuperação de créditos tributários",
+        icone: HandCoins,
+      },
+      { titulo: "Elaboração de PER/DCOMP", icone: FileCheck2 },
+      {
+        titulo: "Declaração de Imposto de Renda",
+        detalhe: "Pessoa física, para clientes e sócios das empresas atendidas",
+        icone: ReceiptText,
+      },
+    ],
+  },
+  {
+    titulo: "Dívidas e fiscalizações",
+    itens: [
+      {
+        titulo: "Adesão a transações tributárias",
+        detalhe: "Federais, estaduais e municipais",
+        icone: Handshake,
+      },
+      { titulo: "Parcelamento de débitos", icone: CalendarClock },
+      { titulo: "Suporte em fiscalizações e perícias", icone: ShieldCheck },
     ],
   },
 ];
