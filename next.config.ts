@@ -13,6 +13,7 @@ const nextConfig: NextConfig = {
     : {}),
   pageExtensions: ["ts", "tsx", "js", "jsx", "md", "mdx"],
   experimental: {
+    agentUpgrade: "security",
     serverActions: {
       bodySizeLimit: "10mb",
     },
