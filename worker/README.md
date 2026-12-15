@@ -44,13 +44,16 @@ npx wrangler d1 create greentax         # cria o banco; copie o database_id most
 
 ### Aviso de novo lead por e-mail (opcional)
 
-Usa o [Resend](https://resend.com) (grátis até 3.000 e-mails/mês). Verifique o
-domínio no Resend, descomente `AVISO_PARA` e `AVISO_DE` em `wrangler.jsonc` e:
+Usa o [Resend](https://resend.com) (grátis até 3.000 e-mails/mês). Com o
+domínio verificado no Resend:
 
 ```bash
-npx wrangler secret put RESEND_API_KEY
-npm run deploy
+npx wrangler secret put RESEND_API_KEY   # chave "Sending access" do Resend
+npx wrangler secret put AVISO_PARA       # destinatários, separados por vírgula
 ```
+
+Os destinatários ficam em segredo (e não em `wrangler.jsonc`) porque o
+repositório é público. O remetente é `AVISO_DE`, em `wrangler.jsonc`.
 
 Sem essas configurações o lead é gravado normalmente, só não há aviso.
 
