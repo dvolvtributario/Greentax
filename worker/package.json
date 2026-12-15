@@ -1,0 +1,20 @@
+{
+  "name": "greentax-api",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "migrar": "wrangler d1 migrations apply greentax --remote",
+    "migrar:local": "wrangler d1 migrations apply greentax --local",
+    "tipos": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20251201.0",
+    "typescript": "^5",
+    "wrangler": "^4"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "workerd@1.20261208.1": true
+  }
+}

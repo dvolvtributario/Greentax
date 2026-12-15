@@ -16,8 +16,8 @@ Site Greentax, v1.0*.
 | Ícones | SVG próprio (`components/ui/Icons.tsx`) — sem biblioteca |
 | Animações | Apenas transições de cor de 120 ms |
 | Fonte | Instrument Sans variável (corpo) + Montserrat (títulos), hospedadas no projeto |
-| Formulário | React Hook Form + envio client-side ao webhook (Make) |
-| Backend | Sem servidor — deploy estático (GitHub Pages); verificação do reCAPTCHA no Make |
+| Formulário | React Hook Form + envio client-side à API própria (Cloudflare Worker) |
+| Backend | Site estático (GitHub Pages) + API em Cloudflare Worker com banco D1 (`worker/`) |
 
 ---
 
@@ -40,14 +40,14 @@ apontando; nenhum ajuste de domínio é preciso). O CI
 (`.github/workflows/deploy.yml`) roda `NEXT_OUTPUT=export npm run build` no push
 para `main` e publica a pasta `out/` com `actions/deploy-pages`. No GitHub:
 **Settings → Pages → Source = GitHub Actions** e as variáveis de build
-`NEXT_PUBLIC_RECAPTCHA_SITE_KEY`, `NEXT_PUBLIC_CONTATO_WEBHOOK_URL` e
-`NEXT_PUBLIC_CONSENT_WEBHOOK_URL` (repo → Settings → Secrets and variables →
+`NEXT_PUBLIC_RECAPTCHA_SITE_KEY` e `NEXT_PUBLIC_API_URL` (repo → Settings → Secrets and variables →
 Actions → tab Variables). O flag `NEXT_OUTPUT=export` é lido pelo
 `next.config.ts` e só liga `output: 'export'`, `trailingSlash`,
 `images.unoptimized` e a remoção de `headers()` no CI — o dev local (com
 `app/admin`, `proxy.ts` e server features) continua igual. O deploy estático
-não tem servidor: webhooks são chamados pelo navegador e a secret do reCAPTCHA
-fica no Make.
+não tem servidor: o navegador chama a API em Cloudflare Worker (`worker/`, com
+passo a passo em `worker/README.md`), que guarda a secret do reCAPTCHA e grava
+no banco D1.
 
 ---
 
@@ -205,24 +205,24 @@ tem race condition com o React) carregado só nesta página via `next/script`, a
 `envio_contato`. Como o deploy é estático (GitHub Pages) não existe servidor para
 segurar a `RECAPTCHA_SECRET`: o token de uso único (~2 min) vai no payload do
 lead e a verificação (`recaptcha/api/siteverify` — success, `action` e
-`score >= 0.5`; o endpoint `enterprise/siteverify` não existe) acontece **no
-cenário do Make**, fail-closed, antes de criar o lead. O site exige o token no
+`score >= 0.5`; o endpoint `enterprise/siteverify` não existe) acontece **na
+API (`worker/src/index.ts`)**, fail-closed, antes de gravar o lead. O site exige o token no
 cliente antes de habilitar o envio; qualquer recusa reinicia o widget. Env
 necessária no build: `NEXT_PUBLIC_RECAPTCHA_SITE_KEY` (pública). Exige
 consentimento LGPD explícito. O reCAPTCHA está declarado na categoria
 "Necessários" da política §7 e de `lib/cookies.ts`.
 
-**A entrega do lead depende do webhook.** Configure no repositório (Actions
+**A entrega do lead depende da API.** Configure no repositório (Actions
 variables) e no `.env.local`:
 
 ```
-NEXT_PUBLIC_CONTATO_WEBHOOK_URL=https://…
+NEXT_PUBLIC_API_URL=https://greentax-api.<conta>.workers.dev
 ```
 
-Pode apontar para Zapier, Make, n8n, WhatsApp Business API ou um endpoint
-próprio. O lead vai como JSON via POST, com `recaptchaToken` junto. URL
-visível no bundle JS é inerente ao hosting estático — mantenha a verificação do
-reCAPTCHA ligada no Make para não virar alvo de spam.
+O lead vai como JSON via POST para `/contato`, com `recaptchaToken` junto; a
+API repete as validações, confere o reCAPTCHA, grava na tabela `leads` do D1 e,
+se configurado, avisa por e-mail (Resend). A API só aceita as origens do site
+(CORS) e o endereço dela entra sozinho no `connect-src` da CSP.
 
 > 🚨 **Sem essa variável, o envio falha visivelmente e o lead não sai.** Não
 > publique em produção sem configurar a entrega.
@@ -292,9 +292,9 @@ conteúdo de terceiros desligados por padrão). A escolha fica no cookie
 também a origem da decisão (banner/rodapé) e a data, e é lida pelo hook
 `useConsentimento`. A prova é registrada pelo módulo client
 `app/consentimento/actions.ts`: sempre no `console.log` do navegador e, quando
-`NEXT_PUBLIC_CONSENT_WEBHOOK_URL` estiver definida (envs de build no Actions e
-no `.env.local`), também num webhook — a falha do webhook nunca bloqueia o
-visitante. Categorias e scripts por categoria vivem em
+`NEXT_PUBLIC_API_URL` estiver definida (envs de build no Actions e no
+`.env.local`), também na tabela `consentimentos` da API — a falha da API nunca
+bloqueia o visitante. Categorias e scripts por categoria vivem em
 `lib/cookies.ts`: as listas de análise, marketing e terceiros estão vazias,
 então nenhum script de terceiro é injetado; ao ligar o GA4 ou o Pixel, basta
 lançar o script na lista da categoria certa. Aumentar `VERSAO_POLITICA` faz o

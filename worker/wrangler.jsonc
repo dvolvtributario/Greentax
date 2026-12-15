@@ -1,0 +1,26 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "greentax-api",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-12-01",
+	"observability": {
+		"enabled": true
+	},
+	"vars": {
+		// Quem pode chamar a API (o site e o dev local).
+		"ORIGENS_PERMITIDAS": "https://greentaxcontabilidade.com.br,https://www.greentaxcontabilidade.com.br,http://localhost:3000"
+		// Aviso de novo lead por e-mail (opcional, via Resend). Descomente e
+		// rode `npx wrangler secret put RESEND_API_KEY`.
+		// "AVISO_PARA": "contato@greentaxcontabilidade.com.br",
+		// "AVISO_DE": "Site Greentax <site@greentaxcontabilidade.com.br>"
+	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "greentax",
+			// id do banco criado com `npx wrangler d1 create greentax`.
+			"database_id": "04c9588b-84a8-4241-84fb-b3f320abe1d0",
+			"migrations_dir": "migrations"
+		},
+	]
+}

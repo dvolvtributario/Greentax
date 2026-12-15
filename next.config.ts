@@ -1,5 +1,6 @@
 import createMDX from "@next/mdx";
 import type { NextConfig } from "next";
+import { origemApi } from "./lib/api";
 
 
 const estatico = process.env.NEXT_OUTPUT === "export";
@@ -38,7 +39,7 @@ const nextConfig: NextConfig = {
             "style-src 'self' 'unsafe-inline'",
             "img-src 'self' data: blob: https://www.google.com https://www.google.com.br https://www.gstatic.com https://*.googletagmanager.com https://*.google-analytics.com https://*.g.doubleclick.net",
             "font-src 'self' data: https://fonts.gstatic.com",
-            "connect-src 'self' https://hook.us2.make.com https://www.google.com https://www.gstatic.com https://*.googletagmanager.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.g.doubleclick.net",
+            `connect-src 'self' ${origemApi()} https://www.google.com https://www.gstatic.com https://*.googletagmanager.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.g.doubleclick.net`,
             "frame-src https://www.google.com https://www.gstatic.com https://maps.google.com",
             "worker-src 'self' blob:",
             "form-action 'self'",

@@ -7,6 +7,7 @@ import { BannerCookies } from "@/components/cookies/BannerCookies";
 import { ScriptsConsentimento } from "@/components/cookies/ScriptsConsentimento";
 import ChatbotContabilidade from "./chatbotcontabilidade";
 import { site } from "@/lib/site";
+import { origemApi } from "@/lib/api";
 import { imagemCompartilhamento } from "@/lib/seo";
 
 
@@ -99,7 +100,7 @@ const csp = [
   // para stats.g.doubleclick.net e google.com.br.
   "img-src 'self' data: blob: https://www.google.com https://www.google.com.br https://www.gstatic.com https://*.googletagmanager.com https://*.google-analytics.com https://*.g.doubleclick.net",
   "font-src 'self' data: https://fonts.gstatic.com",
-  "connect-src 'self' https://hook.us2.make.com https://www.google.com https://www.gstatic.com https://*.googletagmanager.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.g.doubleclick.net",
+  `connect-src 'self' ${origemApi()} https://www.google.com https://www.gstatic.com https://*.googletagmanager.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.g.doubleclick.net`,
   "frame-src https://www.google.com https://www.gstatic.com https://maps.google.com",
   "worker-src 'self' blob:",
   "form-action 'self'",

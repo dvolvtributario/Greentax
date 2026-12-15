@@ -354,14 +354,9 @@ export const nichos: Nicho[] = [
   },
 ];
 
-export const servicosInteresse = [
-  "Contábil, Fiscal e Trabalhista",
-  "Consultoria Estratégica",
-  "Pessoa Física (Imposto de Renda)",
-  "Abertura de empresa",
-  "Troca de contador",
-  "Ainda não sei"
-] as const;
+// A lista mora em lib/servicos.ts, que o Worker da Cloudflare (worker/) também
+// importa para validar o lead.
+export { servicosInteresse } from "./servicos";
 
 export const aplicativo = {
   principal: {
