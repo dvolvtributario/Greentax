@@ -17,7 +17,7 @@ Site Greentax, v1.0*.
 | Animações | Apenas transições de cor de 120 ms |
 | Fonte | Instrument Sans variável (corpo) + Montserrat (títulos), hospedadas no projeto |
 | Formulário | React Hook Form + envio client-side à API própria (Cloudflare Worker) |
-| Backend | Site estático (GitHub Pages) + API em Cloudflare Worker com banco D1 (`worker/`) |
+| Backend | Site estático (Cloudflare Workers Static Assets) + API em Cloudflare Worker com banco D1 (`worker/`) |
 
 ---
 
@@ -32,16 +32,21 @@ npx eslint .
 
 ---
 
-## Publicação (GitHub Pages)
+## Publicação (Cloudflare)
 
-O site é publicado como **export estático** no GitHub Pages (repositório
-`dvolvtributario/Greentax`, domínio `greentaxcontabilidade.com.br` — DNS já
-apontando; nenhum ajuste de domínio é preciso). O CI
+O site é publicado como **export estático** num Worker da Cloudflare
+(`greentax-site`, Workers Static Assets, config em `wrangler.jsonc` na raiz),
+servido em `greentaxcontabilidade.com.br` e `www` (custom domains; o `www`
+redireciona para o domínio sem `www` por uma Redirect Rule da zona). O DNS do
+domínio está na Cloudflare; o registro do `.com.br` continua na GoDaddy. O CI
 (`.github/workflows/deploy.yml`) roda `NEXT_OUTPUT=export npm run build` no push
-para `main` e publica a pasta `out/` com `actions/deploy-pages`. No GitHub:
-**Settings → Pages → Source = GitHub Actions** e as variáveis de build
-`NEXT_PUBLIC_RECAPTCHA_SITE_KEY` e `NEXT_PUBLIC_API_URL` (repo → Settings → Secrets and variables →
-Actions → tab Variables). O flag `NEXT_OUTPUT=export` é lido pelo
+para `main` e publica a pasta `out/` com `wrangler deploy`. No GitHub
+(repo → Settings → Secrets and variables → Actions): o secret
+`CLOUDFLARE_API_TOKEN` (modelo "Edit Cloudflare Workers") e as variáveis de
+build `NEXT_PUBLIC_RECAPTCHA_SITE_KEY` e `NEXT_PUBLIC_API_URL`. Cabeçalhos HTTP
+de segurança e de cache ficam em `public/_headers`; a CSP principal segue no
+`<meta>` de `app/layout.tsx`. O build local falha com `app/admin` presente (a
+pasta só existe no dev local e não é compatível com o export). O flag `NEXT_OUTPUT=export` é lido pelo
 `next.config.ts` e só liga `output: 'export'`, `trailingSlash`,
 `images.unoptimized` e a remoção de `headers()` no CI — o dev local (com
 `app/admin`, `proxy.ts` e server features) continua igual. O deploy estático
@@ -202,7 +207,7 @@ desnecessário) e o módulo `app/contato/acoes.ts` — também no cliente — qu
 segurança. Tem honeypot anti-spam e reCAPTCHA Enterprise: widget checkbox com
 render explícito (a Google recomenda explicit render em frameworks; auto-render
 tem race condition com o React) carregado só nesta página via `next/script`, ação
-`envio_contato`. Como o deploy é estático (GitHub Pages) não existe servidor para
+`envio_contato`. Como o deploy é estático não existe servidor para
 segurar a `RECAPTCHA_SECRET`: o token de uso único (~2 min) vai no payload do
 lead e a verificação (`recaptcha/api/siteverify` — success, `action` e
 `score >= 0.5`; o endpoint `enterprise/siteverify` não existe) acontece **na
@@ -253,7 +258,7 @@ grep -rn "<Pendente" app components
 | 11 | **Materiais ricos** para download + captura de e-mail | `/blog` |
 | 12 | **Política de Privacidade** — revisão jurídica, DPO, retenção | `/politica-de-privacidade` |
 | 13 | ~~**Banner de cookies**~~ — **resolvido**: banner de 2 camadas no ar (ver “Decisões técnicas”) | global |
-| 14 | ~~**Domínio definitivo**~~ — **resolvido**: `greentaxcontabilidade.com.br` no ar via GitHub Pages | `lib/site.ts` → `site.url` |
+| 14 | ~~**Domínio definitivo**~~ — **resolvido**: `greentaxcontabilidade.com.br` no ar via Cloudflare | `lib/site.ts` → `site.url` |
 | 15 | **Linha do tempo** da empresa (opcional) | `/quem-somos` |
 
 ---
@@ -318,7 +323,7 @@ a checagem falha fechado: tudo redireciona pro login). O fluxo de publicação �
 texto escrito no painel local → `content/blog/<slug>.mdx` e
 `public/blog/imagens/*` versionados → build/deploy. `proxy.ts` e a sessão em
 `greentax_admin` (8h, `httpOnly`) seguem protegendo o painel **no dev local** —
-o deploy é estático (GitHub Pages) e nunca executaria middleware, e o
+o deploy é estático e nunca executaria middleware, e o
 `disallow: /admin` do `robots.ts` permanece como trava residual — por isso esse
 cookie não aparece na tabela da §7 da política.
 

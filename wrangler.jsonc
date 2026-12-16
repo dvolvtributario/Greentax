@@ -6,6 +6,15 @@
 	// Conta da Cloudflare (não é segredo; o token de deploy fica no GitHub).
 	"account_id": "4f3587e31fedae65dff7c8099b388de9",
 	"compatibility_date": "2026-12-01",
+	// Domínios do site. O www é redirecionado para o domínio sem www por uma
+	// Redirect Rule da zona (painel da Cloudflare), que roda antes do Worker.
+	// Sem URL *.workers.dev: o site só existe no domínio próprio.
+	"workers_dev": false,
+	"preview_urls": false,
+	"routes": [
+		{ "pattern": "greentaxcontabilidade.com.br", "custom_domain": true },
+		{ "pattern": "www.greentaxcontabilidade.com.br", "custom_domain": true }
+	],
 	"assets": {
 		"directory": "./out",
 		// Páginas inexistentes caem no out/404.html (app/not-found.tsx).

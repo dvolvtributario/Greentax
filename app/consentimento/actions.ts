@@ -52,7 +52,7 @@ async function registrarProva(registro: Record<string, unknown>): Promise<void> 
   }
 }
 
-// O site é estático (GitHub Pages): o cookie é gravado no próprio navegador
+// O site é estático: o cookie é gravado no próprio navegador
 // (a versão de servidor usava o mesmo valor, httpOnly: false) e a prova vai
 // para a API na Cloudflare (worker/), em NEXT_PUBLIC_API_URL.
 export async function salvarPreferencias(

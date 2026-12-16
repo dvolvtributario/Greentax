@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { site } from "@/lib/site";
 
 // PNG fixo (1200×630) em vez de app/opengraph-image: no export estático o
-// arquivo gerado sai sem extensão e o GitHub Pages o serve com tipo errado.
+// arquivo gerado sai sem extensão e seria servido com tipo errado.
 export const imagemCompartilhamento = {
   url: "/marca/compartilhamento.png",
   width: 1200,

@@ -85,10 +85,10 @@ export const viewport: Viewport = {
   themeColor: "#166936",
 };
 
-// GitHub Pages não permite definir headers HTTP de segurança (só arquivos
-// estáticos), então a CSP entra como <meta http-equiv> no HTML — suporte
-// oficial do React 19/Next 16 (ver docs: Unsupported Metadata). "frame-ancestors"
-// não pode vir por meta (limitação do spec) e só é possível em servidor.
+// Site estático: a CSP entra como <meta http-equiv> no HTML — suporte oficial
+// do React 19/Next 16 (ver docs: Unsupported Metadata). "frame-ancestors" não
+// pode vir por meta (limitação do spec): ele e os demais cabeçalhos de
+// segurança vão por HTTP, em public/_headers (Cloudflare).
 const csp = [
   "default-src 'self'",
   "base-uri 'self'",

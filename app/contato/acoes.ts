@@ -23,7 +23,7 @@ const soDigitos = (v: string) => v.replace(/\D/g, "");
 const MENSAGEM_FALHA_ENVIO =
   "Não conseguimos enviar sua solicitação agora. Tente novamente ou fale com a gente pelo WhatsApp.";
 
-// O site é estático (GitHub Pages): não há servidor para segurar a secret do
+// O site é estático: não há servidor para segurar a secret do
 // reCAPTCHA. O token Enterprise vai junto com o lead para a API na Cloudflare
 // (worker/), que confere o siteverify (success/action/score), repete estas
 // validações e grava no banco D1. Aqui ficam as validações baratas, o
