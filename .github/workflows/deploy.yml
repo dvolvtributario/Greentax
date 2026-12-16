@@ -65,3 +65,29 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  # Transição: publica o mesmo build também na Cloudflare (Worker greentax-site,
+  # configurado em wrangler.jsonc). Depois da virada do domínio, o job do Pages
+  # acima sai e este passa a ser o único deploy.
+  deploy-cloudflare:
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download build
+        uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          path: ./artifact
+
+      - name: Extract build
+        run: mkdir -p out && tar -xf artifact/artifact.tar -C out
+
+      - name: Deploy to Cloudflare
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          wranglerVersion: "4.173.1"
+          command: deploy

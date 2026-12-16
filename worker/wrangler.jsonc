@@ -7,8 +7,9 @@
 		"enabled": true
 	},
 	"vars": {
-		// Quem pode chamar a API (o site e o dev local).
-		"ORIGENS_PERMITIDAS": "https://greentaxcontabilidade.com.br,https://www.greentaxcontabilidade.com.br,http://localhost:3000",
+		// Quem pode chamar a API (o site e o dev local). O workers.dev é a URL de
+		// teste do site na Cloudflare: remover depois da virada do domínio.
+		"ORIGENS_PERMITIDAS": "https://greentaxcontabilidade.com.br,https://www.greentaxcontabilidade.com.br,https://greentax-site.greentax.workers.dev,http://localhost:3000",
 		// Remetente do aviso de novo lead (Resend). Os destinatários ficam no
 		// segredo AVISO_PARA (o repositório é público) e a chave no segredo
 		// RESEND_API_KEY: `npx wrangler secret put <NOME>`.

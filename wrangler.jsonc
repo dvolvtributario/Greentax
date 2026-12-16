@@ -1,0 +1,19 @@
+{
+	// Site estático (next build com NEXT_OUTPUT=export) servido pelo Cloudflare
+	// Workers Static Assets. A API do formulário é outro Worker, em worker/.
+	"$schema": "./worker/node_modules/wrangler/config-schema.json",
+	"name": "greentax-site",
+	// Conta da Cloudflare (não é segredo; o token de deploy fica no GitHub).
+	"account_id": "4f3587e31fedae65dff7c8099b388de9",
+	"compatibility_date": "2026-12-01",
+	"assets": {
+		"directory": "./out",
+		// Páginas inexistentes caem no out/404.html (app/not-found.tsx).
+		"not_found_handling": "404-page",
+		// Combina com trailingSlash: true do next.config.ts (/contato -> /contato/).
+		"html_handling": "auto-trailing-slash"
+	},
+	"observability": {
+		"enabled": true
+	}
+}

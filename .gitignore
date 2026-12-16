@@ -47,3 +47,5 @@ novo-artigo/
 # local-only: painel é local e o proxy protege rotas do painel; o deploy
 # estático no GitHub Pages nunca executa middleware
 proxy.ts
+# Cloudflare Wrangler (local)
+.wrangler/
